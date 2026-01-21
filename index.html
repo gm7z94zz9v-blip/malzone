@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malzone | Elegancia en cada detalle</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #000;
+}
+header {
+    border-bottom: 1px solid #000;
+    text-align: center;
+    padding: 40px 20px;
+}
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+.btn {
+    background: #000;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+}
+.producto {
+    border: 1px solid #000;
+    padding: 20px;
+    text-align: center;
+}
+.producto img {
+    width: 100%;
+}
+.precio {
+    font-size: 18px;
+    margin: 10px 0;
+}
+#carrito {
+    border-top: 2px solid #000;
+    padding-top: 20px;
+}
+footer {
+    border-top: 1px solid #000;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Malzone</h1>
+    <p>Elegancia en cada detalle</p>
+</header>
+
+<section>
+    <h2>Productos</h2>
+    <div class="productos">
+
+        <div class="producto">
+            <img src="https://via.placeholder.com/300">
+            <h3>Collar Elegance</h3>
+            <p class="precio">$1290 UY</p>
+            <button class="btn" onclick="agregar('Collar Elegance',1290)">Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://via.placeholder.com/300">
+            <h3>Aros Glam</h3>
+            <p class="precio">$890 UY</p>
+            <button class="btn" onclick="agregar('Aros Glam',890)">Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://via.placeholder.com/300">
+            <h3>Pulsera Shine</h3>
+            <p class="precio">$990 UY</p>
+            <button class="btn" onclick="agregar('Pulsera Shine',990)">Agregar al carrito</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="carrito">
+    <h2>🛒 Carrito</h2>
+    <ul id="lista"></ul>
+    <p><strong>Total:</strong> $<span id="total">0</span> UY</p>
+    <button class="btn" onclick="finalizar()">Finalizar compra por WhatsApp</button>
+</section>
+
+<footer>
+    <p>Malzone © 2026 · Uruguay 🇺🇾</p>
+</footer>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregar(producto, precio) {
+    carrito.push({producto, precio});
+    total += precio;
+    render();
+}
+
+function render() {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.producto + " - $" + item.precio;
+        lista.appendChild(li);
+    });
+    document.getElementById("total").textContent = total;
+}
+
+function finalizar() {
+    let mensaje = "Hola! Quiero comprar:%0A";
+    carrito.forEach(item => {
+        mensaje += "- " + item.producto + " ($" + item.precio + ")%0A";
+    });
+    mensaje += "%0ATotal: $" + total + " UY";
+    window.open("https://wa.me/598XXXXXXXX?text=" + mensaje, "_blank");
+}
+</script>
+
+</body>
+</html>
